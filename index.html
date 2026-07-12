@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polymarket Israel</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #131722;
+            color: #d1d4dc;
+            margin: 0;
+            padding: 15px;
+            text-align: center;
+        }
+        .header {
+            padding: 10px;
+            background: #1e222d;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .balance {
+            color: #26a69a;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .card {
+            background: #1e222d;
+            border: 1px solid #2a2e39;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        .market-title {
+            font-size: 15px;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+        .buttons-row {
+            display: flex;
+            gap: 10px;
+        }
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-yes { background-color: #26a69a; color: white; }
+        .btn-no { background-color: #ef5350; color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h2>Polymarket Israel</h2>
+        <div class="balance">💰 Демо-баланс: 1,000 ILS</div>
+    </div>
+
+    <!-- Рынок 1 -->
+    <div class="card">
+        <div class="market-title">Bitcoin превысит $120,000 до конца года?</div>
+        <div class="buttons-row">
+            <button class="btn-yes" onclick="makeTrade('YES')">ДА (54¢)</button>
+            <button class="btn-no" onclick="makeTrade('NO')">НЕТ (46¢)</button>
+        </div>
+    </div>
+
+    <!-- Рынок 2 -->
+    <div class="card">
+        <div class="market-title">Выйдет ли новый процессор Apple в следующем месяце?</div>
+        <div class="buttons-row">
+            <button class="btn-yes" onclick="makeTrade('YES')">ДА (72¢)</button>
+            <button class="btn-no" onclick="makeTrade('NO')">НЕТ (28¢)</button>
+        </div>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // Разворачиваем на весь экран
+
+        function makeTrade(outcome) {
+            alert("Позиция открыта: " + outcome);
+        }
+    </script>
+</body>
+</html>
